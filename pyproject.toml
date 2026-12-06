@@ -36,6 +36,7 @@ dependencies = [
     "shap>=0.51.0",
     "fairlearn>=0.15.0",
     "missingno>=0.5.2",
+    "pyarrow>=26.0.0",
 ]
 
 [project.optional-dependencies]

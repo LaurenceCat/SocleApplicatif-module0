@@ -1,0 +1,11 @@
+-- 1. Octroi et montant emprunte par tranche d'age
+SELECT CASE WHEN (dim_client.age < 18) THEN 'Moins de 18 ans' WHEN (dim_client.age < 25) THEN '18-24 ans' WHEN (dim_client.age < 35) THEN '25-34 ans' WHEN (dim_client.age < 45) THEN '35-44 ans' WHEN (dim_client.age < 55) THEN '45-54 ans' WHEN (dim_client.age < 65) THEN '55-64 ans' ELSE '65 ans et plus' END AS tranche_age, count(*) AS nb_demandes, round(100 * avg(CASE WHEN (fct_demandes_credit.decision_octroi IS true) THEN 1 ELSE 0 END), 2) AS taux_octroi_pct, sum(CASE WHEN (fct_demandes_credit.decision_octroi IS true) THEN fct_demandes_credit.montant_demande ELSE 0 END) AS montant_total_emprunte 
+FROM fct_demandes_credit JOIN dim_client ON fct_demandes_credit.client_key = dim_client.client_key GROUP BY CASE WHEN (dim_client.age < 18) THEN 'Moins de 18 ans' WHEN (dim_client.age < 25) THEN '18-24 ans' WHEN (dim_client.age < 35) THEN '25-34 ans' WHEN (dim_client.age < 45) THEN '35-44 ans' WHEN (dim_client.age < 55) THEN '45-54 ans' WHEN (dim_client.age < 65) THEN '55-64 ans' ELSE '65 ans et plus' END ORDER BY min(dim_client.age);
+
+-- 2. Score de credit moyen par logement et contrat
+SELECT dim_situation_pro.situation_logement, dim_situation_pro.type_contrat, count(*) AS nb_demandes, round(avg(fct_demandes_credit.score_credit), 2) AS score_credit_moyen 
+FROM fct_demandes_credit JOIN dim_situation_pro ON fct_demandes_credit.situation_key = dim_situation_pro.situation_key GROUP BY dim_situation_pro.situation_logement, dim_situation_pro.type_contrat ORDER BY dim_situation_pro.situation_logement, dim_situation_pro.type_contrat;
+
+-- 3. Incidents precedents selon le seuil d'endettement
+SELECT CASE WHEN (fct_demandes_credit.taux_endettement > 0.35) THEN '> 35 %' ELSE '<= 35 %' END AS endettement, count(*) AS nb_demandes, sum(CASE WHEN (dim_historique_financier.incident_precedent IS true) THEN 1 ELSE 0 END) AS nb_incidents_precedents, round(100 * avg(CASE WHEN (dim_historique_financier.incident_precedent IS true) THEN 1 ELSE 0 END), 2) AS taux_incidents_pct 
+FROM fct_demandes_credit JOIN dim_historique_financier ON fct_demandes_credit.historique_key = dim_historique_financier.historique_key GROUP BY CASE WHEN (fct_demandes_credit.taux_endettement > 0.35) THEN '> 35 %' ELSE '<= 35 %' END ORDER BY CASE WHEN (fct_demandes_credit.taux_endettement > 0.35) THEN '> 35 %' ELSE '<= 35 %' END;
