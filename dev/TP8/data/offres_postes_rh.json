@@ -1,0 +1,63 @@
+[
+  {
+    "code_offre": "OFF-2026-01",
+    "intitule": "Lead Data & AI Engineer",
+    "departement": "Direction Technique & IA",
+    "convention": "Syntec - Position 3.1",
+    "fourchette_min": 62000,
+    "fourchette_max": 78000,
+    "competences_cles": [
+      "Python",
+      "PostgreSQL",
+      "FastAPI",
+      "Docker",
+      "MLOps"
+    ],
+    "statut": "OUVERTE"
+  },
+  {
+    "code_offre": "OFF-2026-02",
+    "intitule": "Consultant Cloud & DevOps",
+    "departement": "Cloud Transformation",
+    "convention": "Syntec - Position 2.2",
+    "fourchette_min": 48000,
+    "fourchette_max": 60000,
+    "competences_cles": [
+      "Kubernetes",
+      "Terraform",
+      "CI/CD",
+      "Linux"
+    ],
+    "statut": "OUVERTE"
+  },
+  {
+    "code_offre": "OFF-2026-03",
+    "intitule": "Data Analyst / BI Specialist",
+    "departement": "Talent & People Analytics",
+    "convention": "Syntec - Position 2.1",
+    "fourchette_min": 42000,
+    "fourchette_max": 52000,
+    "competences_cles": [
+      "SQL",
+      "PowerBI",
+      "Python",
+      "Data Modeling"
+    ],
+    "statut": "OUVERTE"
+  },
+  {
+    "code_offre": "OFF-2026-04",
+    "intitule": "Directeur de Projet Numérique",
+    "departement": "Direction Opérations",
+    "convention": "Syntec - Position 3.3",
+    "fourchette_min": 80000,
+    "fourchette_max": 105000,
+    "competences_cles": [
+      "Gouvernance",
+      "P&L",
+      "Management Agilité",
+      "Grands Comptes"
+    ],
+    "statut": "VALIDEE"
+  }
+]

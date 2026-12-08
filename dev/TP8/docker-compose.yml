@@ -1,0 +1,38 @@
+services:
+  # Base PostgreSQL + extension pgvector pour le Module 3 (RAG Hybride RH)
+  # Une seule ligne change par rapport au Module 2 : image pgvector/pgvector:pg16
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: iatos-postgres-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: iatos_rh_rag
+      POSTGRES_USER: iatos_admin
+      POSTGRES_PASSWORD: iatos_secure_pwd_2026
+    ports:
+      - "5433:5432" # Port 5433 sur l'hôte pour éviter tout conflit avec un Postgres existant sur 5432
+    volumes:
+      - pgdata_m3_rag:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iatos_admin -d iatos_rh_rag"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Interface web pgAdmin 4 (optionnelle pour inspecter les tables et les vecteurs)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: iatos-pgadmin-m3
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@iatos.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata_m3_rag:
+    driver: local

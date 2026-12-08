@@ -37,6 +37,15 @@ dependencies = [
     "fairlearn>=0.15.0",
     "missingno>=0.5.2",
     "pyarrow>=26.0.0",
+    "smote>=0.1",
+    "imbalanced-learn>=0.14.2",
+    "diffprivlib>=0.6.6",
+    "gensim>=4.4.0",
+    "langchain-text-splitters>=1.2.0",
+    "sentence-transformers>=6.3.0",
+    "sqlalchemy>=2.1.9",
+    "pgvector>=0.5.1",
+    "psycopg2-binary>=2.9.13",
 ]
 
 [project.optional-dependencies]
