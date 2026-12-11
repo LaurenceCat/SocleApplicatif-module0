@@ -46,6 +46,7 @@
 
 ### 3.2 Conformité RGPD, Éthique & Audit de Biais (`C2 Niv 2`)
 - **Pseudonymisation** : Comment `nom` et `prenom` ont été remplacés par `patient_hash` (SHA-256 salé) puis supprimés de Silver et Gold.
+  - En l'absence d'identifiant patient fiable, le notebook prévoit temporairement un `visite_id` aléatoire par ligne et la suppression de `nom` et `prenom`. Il change à chaque réexécution et ne permet pas de relier les visites. Cette solution ne satisfait pas l'exigence `patient_hash` de SOP-MED-02 ; un identifiant patient fiable reste nécessaire.
 - **Traitement éthique de `nationalite`** : Pourquoi elle est **exclue** des features ML et de la Vue IA, et cantonnée à `dim_laboratoires` (audit qualité technique).
 - **Résultats de l'audit Fairness (`Fairlearn`)** :
   - Taux d'alerte clinique par `genre` (`F` vs `H`), **Disparate Impact Ratio (DIR)**, et analyse des écarts observés.
