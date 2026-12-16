@@ -46,6 +46,10 @@ dependencies = [
     "sqlalchemy>=2.1.9",
     "pgvector>=0.5.1",
     "psycopg2-binary>=2.9.13",
+    "datasets>=5.2.0",
+    "laya>=0.6.0",
+    "mlflow>=3.18.1",
+    "torchinfo>=1.8.0",
 ]
 
 [project.optional-dependencies]
